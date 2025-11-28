@@ -1,63 +1,163 @@
-*{
+* {
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
 }
-html{
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    font-size: 16pt;
-    color: white;
-}
-body{
-    min-height: 100vh;
-    padding: 10px;
-    background-color: black;
+
+body {
+    background: linear-gradient(135deg, #6a92f7, #9ac4ff);
+    height: 100vh;
     display: flex;
-    flex-direction: column;
+    justify-content: center;
     align-items: center;
 }
-h1{
-    margin-top: 90px;
-    margin-bottom: 25px;
-    font-size: 3rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    text-align: center;
-    color: rgb(132, 18, 246);
 
+.container {
+    width: 420px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(20px);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    animation: fadeIn 0.6s ease-in-out;
 }
-.wrapper{
-    width: 700px;
-    max-width: 100%;
-    display:flex ;
-    flex-direction: column;
-    gap: 10px;
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
 }
-#todo-input{
-    box-sizing: border-box;
-    padding: 12px 20px;
-    width: 100%;
-    border-radius: 100px;
-    background: none;
-    border: 2px solid rgb(33, 30, 30);
-    caret-color: rgb(132, 18, 246);
-}
-#todo-input:focus{
-    outline: none;
-}
-form{
-    position: relative;
-}
-#add-button{
-    position: absolute;
-    top: 0;
-    right: 0;
-    background-color: rgb(132, 18, 246);
-    height: 100%;
-    padding: 0 30px;
-    border: none;
-    border-radius: 100px;
-    font: inherit;
+
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: white;
     font-weight: 600;
-    color: rgb(38, 26, 26);
+    letter-spacing: 1px;
+}
+
+.input-box {
+    display: flex;
+    margin-bottom: 20px;
+}
+
+.input-box input {
+    flex: 1;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    background: rgba(255,255,255,0.4);
+    color: #000;
+    font-size: 15px;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+    transition: 0.3s ease;
+}
+
+.input-box input:focus {
+    background: rgba(255,255,255,0.7);
+}
+
+.input-box button {
+    padding: 12px 20px;
+    margin-left: 10px;
+    background: #ffffff;
+    border: none;
+    border-radius: 10px;
     cursor: pointer;
+    font-weight: 600;
+    color: #4c78f5;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.15);
+    transition: 0.3s ease;
+}
+
+.input-box button:hover {
+    transform: translateY(-2px);
+    background: #4c78f5;
+    color: white;
+}
+
+.filters {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 15px;
+}
+
+.filters button {
+    padding: 8px 16px;
+    border-radius: 10px;
+    border: none;
+    font-size: 14px;
+    cursor: pointer;
+    background: rgba(255,255,255,0.35);
+    color: #fff;
+    backdrop-filter: blur(5px);
+    transition: 0.3s ease;
+}
+
+.filters button.active,
+.filters button:hover {
+    background: #fff;
+    color: #4c78f5;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+#taskList {
+    list-style: none;
+    max-height: 300px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+li {
+    background: rgba(255,255,255,0.85);
+    padding: 14px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 6px solid #4c78f5;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    animation: slideUp 0.4s ease;
+}
+
+@keyframes slideUp {
+    from { transform: translateY(10px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+li.completed {
+    text-decoration: line-through;
+    opacity: 0.6;
+    border-left-color: #28a745;
+}
+
+.actions button {
+    padding: 6px 12px;
+    margin-left: 5px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    transition: 0.2s ease;
+}
+
+.edit {
+    background: #f1c40f;
+    color: white;
+}
+
+.edit:hover {
+    background: #d6a90c;
+}
+
+.delete {
+    background: #e74c3c;
+    color: white;
+}
+
+.delete:hover {
+    background: #c0392b;
 }
